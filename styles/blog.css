@@ -1,0 +1,84 @@
+body {
+  background: linear-gradient(158deg, #edf6f2, white 530px);
+}
+.reading {
+  max-width: 780px;
+  padding: 65px 0 105px;
+}
+.reading h1 {
+  font-size: clamp(50px, 6vw, 90px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1;
+  margin: 25px 0 40px;
+  letter-spacing: -0.035em;
+}
+.reading h1 em {
+  display: inline;
+}
+.back {
+  font-size: 16px;
+  color: var(--accent);
+}
+.stamp {
+  font-size: 16px;
+  color: var(--sub);
+}
+.post {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+}
+.post h2,
+.reading article h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  line-height: 1.15;
+  margin: 8px 0 10px;
+}
+.post .icon {
+  font-size: 0.76em;
+}
+.post p,
+.reading article p {
+  color: var(--body);
+  font-size: clamp(17px, 1.48vw, 20px);
+  line-height: 1.73;
+  text-wrap: pretty;
+}
+.reading article {
+  margin: 0 0 72px;
+}
+.reading article p,
+.reading article .stamp {
+  margin: 0 0 24px;
+}
+.reading article h2,
+.reading article h3 {
+  margin: 38px 0 16px;
+}
+.reading article pre {
+  overflow: auto;
+  line-height: 1.7;
+  font-size: 15px;
+  padding: 24px;
+  background: var(--ink);
+  color: #f2f6ff;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 800px) {
+  .reading {
+    padding: 36px 0 70px;
+  }
+  .reading h1 {
+    font-size: clamp(39px, 10.2vw, 55px);
+  }
+  .stamp {
+    font-size: 14px;
+  }
+}

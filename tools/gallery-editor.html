@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Event gallery editor · AeKxoul</title>
+    <link rel="icon" href="../assets/monogram.svg" />
+    <link rel="stylesheet" href="../styles/site.css" />
+    <style>
+      body {
+        background: var(--mist);
+        font-size: 16px;
+      }
+      main {
+        width: min(1060px, 90%);
+        margin: 48px auto;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 56px);
+        margin: 12px 0 22px;
+        line-height: 1.1;
+      }
+      p {
+        color: var(--body);
+        margin-top: 9px;
+        max-width: 76ch;
+      }
+      .tools,
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tools {
+        margin: 25px auto;
+        align-items: center;
+      }
+      .buttons {
+        margin-top: 10px;
+      }
+      button,
+      label.pick {
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 15px;
+        padding: 9px 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+      }
+      .pick:focus-within {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+      }
+      button:hover,
+      .pick:hover {
+        border-color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.52;
+        cursor: default;
+      }
+      button[type="submit"] {
+        color: white;
+        background: var(--accent);
+      }
+      #status {
+        font-weight: 700;
+        color: #854020;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 32% 1fr;
+        gap: 24px;
+        background: white;
+        border: 1px solid var(--line);
+        padding: 22px;
+        border-radius: 18px;
+        margin-bottom: 18px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .fields label {
+        font-size: 14px;
+        font-weight: bold;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      input,
+      select,
+      textarea {
+        min-width: 0;
+        width: 100%;
+        font:
+          400 16px/1.4 DM,
+          Arial,
+          sans-serif;
+        display: block;
+        padding: 10px;
+        border: 1px solid #b4c8c5;
+        color: var(--ink);
+        border-radius: 9px;
+        margin-top: 4px;
+        resize: vertical;
+      }
+      input[type="file"] {
+        padding: 0;
+      }
+      article img {
+        width: 100%;
+        height: 220px;
+        background: var(--mist);
+        border-radius: 11px;
+        object-fit: contain;
+      }
+      #list:empty:after {
+        content: "Choose your first photo to get started.";
+      }
+      @media (max-width: 750px) {
+        article,
+        .fields {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        article {
+          padding: 16px;
+        }
+        main {
+          margin: 32px auto;
+        }
+      }
+    </style>
+    <script src="../assets/events/gallery.js"></script>
+    <script src="photo-zip.js"></script>
+    <script src="editor.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow">AeKxoul / Local editor</span>
+      <h1>Event gallery<em>.</em></h1>
+      <p>
+        Open this file from your extracted website folder. Add photos, edit the captions and choose
+        the order. Nothing uploads from this page.
+      </p>
+      <p>
+        Download the update, extract it and <strong>merge</strong> its assets/events folder into
+        your existing site. Overwrite gallery.js and keep the existing photos. Reload this editor
+        after merging, then publish the changes through GitHub Pages.
+      </p>
+      <p>
+        Choose <strong>Featured event</strong> to make an album. Give its photos the same event name
+        and date line. The first photo is the cover. Choose <strong>Around campus</strong> for
+        individual photos in the lower grid.
+      </p>
+      <form>
+        <div class="tools">
+          <label class="pick"
+            >Add photos<input
+              class="sr"
+              type="file"
+              accept="image/jpeg,image/webp,image/png"
+              multiple
+              aria-label="Add photos"
+          /></label>
+          <button type="submit">Download update ZIP</button>
+          <button type="button" id="undo" disabled>Undo removal</button>
+        </div>
+        <p role="status" id="status"></p>
+        <p>
+          Choose JPG, PNG or WebP files you can share publicly. The editor preserves original files,
+          including any embedded location data. Removing a listing leaves its image on disk.
+        </p>
+        <div id="list"></div>
+      </form>
+      <template>
+        <article>
+          <div>
+            <img alt="" />
+            <div class="buttons">
+              <button type="button" data-up>Move up</button
+              ><button type="button" data-down>Move down</button
+              ><button type="button" data-remove>Remove</button>
+            </div>
+          </div>
+          <div class="fields">
+            <label
+              >Section<select name="collection">
+                <option value="featured">Featured event</option>
+                <option value="campus">Around campus</option>
+              </select></label
+            >
+            <label
+              >Thumbnail alignment<select name="focus">
+                <option value="center">Center</option>
+                <option value="top">Top</option>
+                <option value="upper">Upper quarter</option>
+                <option value="lower">Lower quarter</option>
+                <option value="bottom">Bottom</option>
+              </select></label
+            >
+            <label>Event name<input name="title" required maxlength="90" /></label>
+            <label
+              >Date and place<input
+                name="meta"
+                placeholder="Oct 2026 · Kathmandu"
+                required
+                maxlength="100"
+            /></label>
+            <label class="wide"
+              >Caption or contribution (optional)<textarea
+                name="caption"
+                rows="2"
+                maxlength="480"
+              ></textarea>
+            </label>
+            <label class="wide"
+              >Describe the photo for screen readers<input name="alt" required maxlength="300"
+            /></label>
+            <label>Photo credit (optional)<input name="credit" maxlength="100" /></label>
+            <label
+              >Source link (optional)<input
+                name="url"
+                type="url"
+                pattern="https?://.+"
+                placeholder="https://"
+            /></label>
+          </div>
+        </article>
+      </template>
+    </main>
+  </body>
+</html>

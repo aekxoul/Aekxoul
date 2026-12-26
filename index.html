@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shiva Raj Paudel — AeKxoul</title>
+    <meta
+      name="description"
+      content="Full-stack developer and computer engineering student in Nepal. Explore my education, projects, AWS workshops and event gallery."
+    />
+    <meta name="theme-color" content="#f8faf5" />
+
+    <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/display.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="styles/site.css?rev=93d51a9b98a7" />
+    <style>
+      /* The marker belongs to the role row. Its gutter is never occupied by text. */
+      #experience .employer {
+        display: grid;
+        grid-template-columns: minmax(0, 31fr) minmax(0, 69fr);
+        border-bottom: 1px solid var(--line);
+      }
+      #experience .org {
+        display: flex;
+        align-self: start;
+        align-items: center;
+        gap: 15px;
+        margin: 26px 18px 26px 0;
+        min-width: 0;
+      }
+      #experience .org h3, #experience .position h4 {
+        font: 700 clamp(17px, 1.34vw, 20px)/1.32 DM, Arial, sans-serif;
+        letter-spacing: -.025em;
+        overflow-wrap: anywhere;
+      }
+      #experience .org small, #experience .when {
+        display: block;
+        margin-top: 5px;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--sub);
+      }
+      #experience .positions { min-width: 0; }
+      #experience .role {
+        --dot-y: 50%;
+        display: grid;
+        position: relative;
+        grid-template-columns: 16px minmax(0, 43fr) minmax(0, 57fr);
+        gap: 0 clamp(14px, 1.5vw, 24px);
+        align-items: center;
+        padding: 25px 0;
+        border-bottom: 0;
+      }
+      #experience .role[hidden], #experience .employer[hidden] { display: none; }
+      #experience .role:not([hidden]) ~ .role { border-top: 1px solid var(--line); }
+      #experience .position { grid-column: 2; grid-row: 1; padding: 0; min-width: 0; }
+      #experience .role p { grid-column: 3; grid-row: 1; margin: 0; padding: 0; }
+      #experience .when { padding: 0; color: var(--accent); font-weight: 400; }
+      #experience .when::before, #experience .position::before { content: none; }
+      #experience .role::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 7.5px;
+        width: 1px;
+        height: auto;
+        background: #bad1cc;
+      }
+      #experience .role::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: var(--dot-y);
+        transform: translateY(-50%);
+        box-sizing: border-box;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--mist);
+        border: 2px solid #629591;
+        box-shadow: 0 0 0 4px var(--mist);
+      }
+      #experience .role[data-period="current"]::after {
+        background: var(--orange);
+        border-color: #d55a22;
+        box-shadow: 0 0 0 4px #fae4d8;
+      }
+      @media (max-width: 1000px) {
+        #experience .employer { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); }
+        #experience .role {
+          --dot-y: 33px;
+          grid-template-columns: 16px minmax(0, 1fr);
+          gap: 8px 14px;
+          min-height: 0;
+          padding: 22px 0;
+        }
+        #experience .role p { grid-column: 2; grid-row: 2; }
+      }
+      @media (max-width: 800px) {
+        #experience .employer { display: block; padding: 22px 0 6px; }
+        #experience .org { margin: 0 0 6px; }
+        #experience .org h3 { font-size: 19px; }
+        #experience .positions { padding-left: 17px; }
+        #experience .role { --dot-y: 28px; padding: 17px 0; }
+        #experience .role:not([hidden]) ~ .role { border: 0; }
+        #experience .role:nth-child(1 of :not([hidden]))::before { top: var(--dot-y); }
+        #experience .role:nth-last-child(1 of :not([hidden]))::before {
+          bottom: calc(100% - var(--dot-y));
+        }
+      }
+    </style>
+    <script data-cfasync="false">
+      document.documentElement.classList.add("js");
+    </script>
+
+    <script data-cfasync="false" src="scripts/site.js?rev=da10a1d06ecc" defer></script>
+    <script data-cfasync="false" src="scripts/contact.js?rev=b9f8ef03b13e" defer></script>
+    <script data-cfasync="false" src="assets/events/gallery.js?rev=48c575811bc2" defer></script>
+    <script data-cfasync="false" src="scripts/gallery.js?rev=9018ea8676e3" defer></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#about">Skip to content</a>
+    <header class="intro">
+      <div class="head wrap">
+        <a class="brand" href="#home" aria-label="AeKxoul home"
+          ><img src="assets/monogram.svg" width="36" height="35" alt="" /><span
+            >AeKxoul<em>.</em></span
+          ></a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#about">About me</a><a href="#education">Education</a
+          ><a href="#experience">Experience</a><a href="#projects">Projects</a
+          ><a href="#gallery">Gallery</a>
+        </nav>
+        <a href="#contact" class="action"
+          >Get in touch
+          <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+        <button
+          type="button"
+          class="menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+      <div class="hero wrap">
+        <div class="copy">
+          <div class="eyeline">
+            <span class="available">Available for work</span
+            ><span class="location"
+              ><svg aria-hidden="true" class="ico pin" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.9" /></svg
+              >Kathmandu, Nepal</span
+            >
+          </div>
+          <h1>
+            Shiva Raj <span>Paudel<em>.</em></span>
+          </h1>
+          <div class="bio">
+            <p class="headline">Full-stack developer</p>
+            <p>
+              I build web apps with React and Python. I also lead an AWS student group in Kathmandu.
+            </p>
+          </div>
+          <div class="actions">
+            <a href="#projects" class="action primary"
+              >View projects
+              <svg aria-hidden="true" class="ico down" viewBox="0 0 24 24">
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg></a
+            ><a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/aekxoul"
+              class="inline"
+              ><img width="22" height="22" src="assets/marks/github.svg" alt="" />GitHub
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img
+            width="1254"
+            height="1254"
+            src="assets/images/shiva.webp"
+            alt="Illustrated portrait of Shiva wearing headphones and a blue hoodie, working on his laptop"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </header>
+    <main>
+      <!-- Tools. Add another logo and label here to extend the strip. -->
+      <section class="strip" aria-label="Tools and technologies">
+        <div class="wrap strip-inner">
+          <div
+            class="rail"
+            tabindex="0"
+            role="group"
+            aria-label="Technologies. Drag or use the left and right arrow keys to scroll."
+          >
+            <div class="track">
+              <ul class="skills">
+                <li>
+                  <img
+                    src="assets/marks/react.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />React
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/typescript.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />TypeScript
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/python.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />Python
+                </li>
+                <li>
+                  <img
+                    class="aws-mark"
+                    src="assets/marks/aws.svg"
+                    alt="AWS"
+                    draggable="false"
+                    width="54"
+                    height="54"
+                  />
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/javascript.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />JavaScript
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/firebase.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />Firebase
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/git.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />Git
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/html5.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />HTML
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/css3.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />CSS
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/vscode.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />VS Code
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/csharp.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />C#
+                </li>
+                <li>
+                  <img
+                    src="assets/marks/bootstrap.svg"
+                    alt=""
+                    draggable="false"
+                    width="31"
+                    height="31"
+                  />Bootstrap
+                </li>
+              </ul>
+            </div>
+          </div>
+          <button class="motion" type="button" aria-label="Pause scrolling logos">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M8 6v12M16 6v12" />
+              <path class="play" d="m8 5 11 7-11 7Z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="about" class="wrap about">
+        <div class="profile">
+          <span class="eyebrow">01 &nbsp; / &nbsp; Profile</span>
+          <h2>About me<em>.</em></h2>
+          <p>
+            I’m Shiva Raj Paudel. Online, I go by <strong>AeKxoul</strong>. I started studying
+            computer engineering in Butwal and moved to Kathmandu for my bachelor’s at Everest
+            Engineering College.
+          </p>
+          <p>
+            I built
+            <a
+              class="in-text"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/aekxoul/Kundali"
+              >Kundali</a
+            >
+            to read scanned astrology charts. It uses optical character recognition to pick out the
+            entries so you can start with a photo.
+          </p>
+          <p>
+            I serve as president of SOCISE–EEC and lead our AWS Student Builder Group. In our
+            workshops, students try cloud services and show each other what they’ve built.
+          </p>
+          <div class="profile-links">
+            <a class="inline" href="#education"
+              >Education
+              <svg class="ico down" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg
+            ></a>
+            <a class="inline" href="#gallery"
+              >Event gallery
+              <svg class="ico down" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="portrait-area">
+          <figure class="real-photo">
+            <img
+              src="assets/images/shiva-raj.webp"
+              width="1200"
+              height="1600"
+              loading="lazy"
+              alt="Shiva Raj Paudel in a Dhaka topi and blazer, wearing his conference badge"
+            />
+          </figure>
+        </div>
+      </section>
+      <div class="circuit" aria-hidden="true">
+        <img src="assets/circuit.svg" width="1200" height="160" alt="" />
+      </div>
+
+      <section id="education" class="studies" aria-labelledby="education-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">02 &nbsp; / &nbsp; Studies &amp; training</span>
+              <h2 id="education-title">Education<em>.</em></h2>
+            </div>
+          </div>
+          <ol class="qualifications">
+            <li>
+              <div class="study-meta">
+                <span class="degree-icon"
+                  ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                    <path d="m1 9 11-5 11 5-11 5-11-5Zm5 3v5q6 4 12 0v-5M22 10v6" /></svg
+                ></span>
+                <span>Aug 2024 – 2028 <small>(expected)</small></span>
+              </div>
+              <h3>BE in Computer Engineering</h3>
+              <p class="institution">
+                Everest Engineering College<br />Pokhara University · Kathmandu
+              </p>
+              <p>
+                My coursework covers data structures, algorithms, software engineering and
+                databases.
+              </p>
+            </li>
+            <li>
+              <div class="study-meta">
+                <span class="degree-icon"
+                  ><svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                    <path
+                      d="M12 6.5C8 4 5 4 2 4v15c3 0 6 0 10 2 4-2 7-2 10-2V4c-3 0-6 0-10 2.5ZM12 7v14"
+                    /></svg
+                ></span>
+                <span>Apr 2019 – Apr 2022</span>
+              </div>
+              <h3>School Leaving Certificate</h3>
+              <p class="institution">
+                Kalika Manavgyan Secondary School<br />Computer Engineering · Butwal
+              </p>
+              <p>
+                I studied programming logic, computer systems and applied mathematics in the
+                technical stream.
+              </p>
+            </li>
+            <li>
+              <div class="study-meta">
+                <span class="degree-icon"
+                  ><img src="assets/marks/aws.svg" width="38" height="38" alt=""
+                /></span>
+                <span>Cloud training</span>
+              </div>
+              <h3>AWS Cloud Foundations</h3>
+              <p class="institution">Amazon Web Services<br />Training and Certification</p>
+              <p>
+                I learned how compute, storage, databases and security fit together in a cloud
+                application.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="experience" class="work">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">03 &nbsp; / &nbsp; Timeline</span>
+              <h2>Experience<em>.</em></h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter experience">
+              <button type="button" data-filter="all" aria-pressed="true">All roles</button>
+              <button type="button" data-filter="current" aria-pressed="false">Current</button>
+              <button type="button" data-filter="past" aria-pressed="false">Past</button>
+            </div>
+          </div>
+          <p class="sr" role="status" id="showing"></p>
+          <ol class="timeline">
+            <li class="employer">
+              <a
+                class="org"
+                href="https://eemc.edu.np/club/socise"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="job-icon socise"
+                  ><img
+                    src="assets/organizations/socise.webp"
+                    width="54"
+                    height="54"
+                    loading="lazy"
+                    alt=""
+                /></span>
+                <div>
+                  <h3>SOCISE–EEC <span aria-hidden="true" class="visit">↗</span></h3>
+                  <small>Kathmandu</small>
+                </div>
+              </a>
+              <div class="positions">
+                <div class="role" data-period="current">
+                  <div class="position">
+                    <h4>President</h4>
+                    <span class="when">Dec 2026 – Present</span>
+                  </div>
+                  <p>
+                    I lead the student society and work with our committee to plan technical events
+                    at Everest Engineering College.
+                  </p>
+                </div>
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>Secretary</h4>
+                    <span class="when">Jul 2025 – Dec 2026</span>
+                  </div>
+                  <p>
+                    I coordinated the committee’s work, from communicating with members to planning
+                    and running events.
+                  </p>
+                </div>
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>General Member</h4>
+                    <span class="when">Nov 2024 – Jul 2025</span>
+                  </div>
+                  <p>
+                    I joined the college’s computing society and took part in its student
+                    activities.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="employer">
+              <a
+                class="org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="job-icon aws"
+                  ><img src="assets/marks/aws.svg" width="54" height="54" loading="lazy" alt=""
+                /></span>
+                <div>
+                  <h3>Amazon Web Services </h3>
+                  <small>Remote · Student community</small>
+                </div>
+              </a>
+              <div class="positions">
+                <div class="role" data-period="current">
+                  <div class="position">
+                    <h4>Bronze Level AWS Student Builder Group Leader</h4>
+                    <span class="when">Jun 2026 – Present</span>
+                  </div>
+                  <p>
+                    I earned Bronze Captain recognition for growing the group and keeping students
+                    involved in cloud workshops.
+                  </p>
+                </div>
+                <div class="role" data-period="current">
+                  <div class="position">
+                    <h4>AWS Student Builder Group Leader</h4>
+                    <span class="when">Feb 2026 – Present</span>
+                  </div>
+                  <p>
+                    I secured our chapter’s affiliation, helped launch the group at Everest
+                    Engineering College and hosted its opening event.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="employer">
+              <div class="org">
+                <span class="job-icon neffeeo"
+                  ><img
+                    src="assets/organizations/neffeeo.webp"
+                    width="54"
+                    height="54"
+                    loading="lazy"
+                    alt=""
+                /></span>
+                <div>
+                  <h3>Neffeeo Espresso Academy</h3>
+                  <small>Butwal</small>
+                </div>
+              </div>
+              <div class="positions">
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>Social Media &amp; Technical Manager</h4>
+                    <span class="when">Nov 2024 – Feb 2026</span>
+                  </div>
+                  <p>
+                    I create social media content and handle technical support. I also build a working website for the academy.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="employer">
+              <a
+                class="org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="job-icon hult-eec"
+                  ><img
+                    src="assets/organizations/hult-eec.jpg"
+                    width="54"
+                    height="54"
+                    loading="lazy"
+                    alt=""
+                /></span>
+                <div>
+                  <h3>
+                    Hult Prize at Everest Engineering College
+                  </h3>
+                  <small>Kathmandu</small>
+                </div>
+              </a>
+              <div class="positions">
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>Startup Coordinator &amp; Host</h4>
+                    <span class="when">Nov 2025 – Feb 2026</span>
+                  </div>
+                  <p>
+                    I helped student teams prepare their pitches, hosted a skills workshop and led
+                    the campus qualifier on stage.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="employer">
+              <a
+                class="org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="job-icon cfc"
+                  ><img
+                    src="assets/organizations/cfc.jpg"
+                    width="54"
+                    height="54"
+                    loading="lazy"
+                    alt=""
+                /></span>
+                <div>
+                  <h3>Code for Change </h3>
+                  <small>Kathmandu</small>
+                </div>
+              </a>
+              <div class="positions">
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>College Representative</h4>
+                    <span class="when">Feb 2025 – Jan 2026</span>
+                  </div>
+                  <p>
+                    I represented Everest Engineering College and connected students with coding
+                    events.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="employer">
+              <a
+                class="org"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="job-icon abhinav"
+                  ><img
+                    src="assets/organizations/abhinav.jpg"
+                    width="54"
+                    height="54"
+                    loading="lazy"
+                    alt=""
+                /></span>
+                <div>
+                  <h3>
+                    Abhinav Advisory Services 
+                  </h3>
+                  <small>Kathmandu</small>
+                </div>
+              </a>
+              <div class="positions">
+                <div class="role" data-period="past">
+                  <div class="position">
+                    <h4>Assistant Technical Manager</h4>
+                    <span class="when">May – Oct 2023</span>
+                  </div>
+                  <p>
+                    I supported daily IT operations and helped the team with technical and
+                    administrative tasks.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline profile-link"
+            href="https://www.linkedin.com/in/aekxoul"
+            ><img src="assets/marks/linkedin.svg" alt="" width="19" height="19" /> View LinkedIn
+            profile
+            <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="wrap projects" id="projects">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">04 &nbsp; / &nbsp; Code</span>
+            <h2>Selected projects<em>.</em></h2>
+          </div>
+          <a
+            class="inline allwork"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul?tab=repositories"
+            >All on GitHub
+            <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="grid">
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/Kundali"
+          >
+            <div class="cardhead">
+              <div class="mark lilac">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path
+                    d="M3 3h38v38H3ZM3 3l38 38M3 41 41 3M3 22 22 3l19 19-19 19Z"
+                    fill="none"
+                    stroke="#7550cb"
+                    stroke-width="2.4"
+                  />
+                  <circle cx="22" cy="22" r="4" fill="#442b89" />
+                </svg>
+              </div>
+              <h3>Kundali</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>
+              Read D1 and D9 chart scans with OCR and explore candidate dates in a given time range.
+            </p>
+            <span class="stack">React · Python · Tesseract</span>
+          </a>
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/Weather_App"
+          >
+            <div class="cardhead">
+              <div class="mark sky">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="26" cy="14" r="9" fill="#ffad22" />
+                  <path
+                    d="M11 37a9 9 0 0 1-2-17.8 12 12 0 0 1 23.7 2.7A7.6 7.6 0 1 1 33 37Z"
+                    fill="#387bf8"
+                  />
+                  <path
+                    d="M13 37c0-4 2-7 7-8 2-6 7-8 12-8l1 1a7.6 7.6 0 0 1 0 15Z"
+                    fill="#2151bc"
+                  />
+                </svg>
+              </div>
+              <h3>Weather App</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>Search a city for live temperature, humidity and wind readings from OpenWeather.</p>
+            <span class="stack">React · JavaScript · REST API</span>
+          </a>
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/Delicious_Restaurant_Management_System"
+          >
+            <div class="cardhead">
+              <div class="mark pepper">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M5 25h34C38 43 7 43 5 25Z" fill="#dc5016" />
+                  <path d="M5 21h34a17 16 0 0 0-34 0" fill="#f78526" />
+                  <path
+                    d="M9 18a14 14 0 0 1 10-9M17 39h10"
+                    stroke="#a8340c"
+                    fill="none"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="22" cy="4" r="3" fill="#dc5016" />
+                </svg>
+              </div>
+              <h3>Delicious</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>Take orders, print kitchen tickets and track stock from a restaurant terminal.</p>
+            <span class="stack">Python · CLI</span>
+          </a>
+        </div>
+        <div class="grid" id="additional-work">
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/Hangar9cafe"
+          >
+            <div class="cardhead">
+              <div class="mark pine">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path
+                    d="M27 15h8a6 6 0 0 1 0 12h-8"
+                    stroke="#145f42"
+                    fill="none"
+                    stroke-width="4"
+                  />
+                  <path d="M3 13h28v9a14 13 0 0 1-28 0Zm2 25h27v3H5Z" fill="#158558" />
+                  <path
+                    d="M13 9c5-1 0-4 4-6m4 6c5-1 1-4 5-6"
+                    fill="none"
+                    stroke="#145f42"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Hangar9cafe</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>A responsive café site with a menu, photo gallery and contact page.</p>
+            <span class="stack">HTML · CSS · JavaScript</span>
+          </a>
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/News"
+          >
+            <div class="cardhead">
+              <div class="mark sky">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path fill="#3656cf" d="M4 5h31v28a7 7 0 0 0 6 6H10a6 6 0 0 1-6-6Z" />
+                  <path d="M10 13h19M10 21h12M10 29h17" stroke="white" stroke-width="3" />
+                  <path d="M39 16v16" stroke="#3656cf" stroke-width="4" />
+                </svg>
+              </div>
+              <h3>News</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>Browse headlines and follow a story back to its publisher in a React news reader.</p>
+            <span class="stack">React · JavaScript · REST API</span>
+          </a>
+          <a
+            class="card"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/aekxoul/Survive_it"
+          >
+            <div class="cardhead">
+              <div class="mark berry">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path
+                    d="M6 7q31-3 31 31L6 7Zm4 27L36 8m-10 0h10v10"
+                    fill="none"
+                    stroke="#bf3562"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>Survive It</h3>
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </div>
+            <p>A Godot game where an archer dodges traps and tries again after each fall.</p>
+            <span class="stack">C# · Godot</span>
+          </a>
+        </div>
+        <button class="more" aria-expanded="false" aria-controls="additional-work">
+          <span>Show 3 more projects</span
+          ><svg aria-hidden="true" class="ico plus" viewBox="0 0 24 24">
+            <path d="M3 12h18M12 3v18" />
+          </svg>
+        </button>
+      </section>
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">05 &nbsp; / &nbsp; Community</span>
+              <h2 id="gallery-title">Event gallery<em>.</em></h2>
+            </div>
+            <a
+              class="inline allwork"
+              href="https://www.linkedin.com/in/aekxoul/recent-activity/all/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="assets/marks/linkedin.svg" width="19" height="19" alt="" /> Posts on
+              LinkedIn
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </a>
+          </div>
+          <div class="photo-grid" id="photo-grid"></div>
+          <div id="campus" hidden>
+            <div class="campus-head">
+              <h3>Around campus<em>.</em></h3>
+              <span id="campus-count"></span>
+            </div>
+            <div class="campus-grid" id="campus-grid"></div>
+          </div>
+          <noscript
+            ><p>Read my event posts on LinkedIn.</p>
+            <ul>
+              <li>
+                <a class="in-text" href="https://lnkd.in/p/gUCWhyxN"
+                  >AWS Student Builder Group launch</a
+                >
+              </li>
+              <li>
+                <a class="in-text" href="https://lnkd.in/p/gaKknpQZ">Hult Prize campus qualifier</a>
+              </li>
+              <li>
+                <a class="in-text" href="https://lnkd.in/p/gPdcNUCR"
+                  >College Guff on Radio Kantipur</a
+                >
+              </li>
+              <li>
+                <a class="in-text" href="https://lnkd.in/p/gWEB4rXn">Hult Prize skills workshop</a>
+              </li>
+            </ul></noscript
+          >
+        </div>
+        <dialog id="photo-dialog" aria-labelledby="photo-title">
+          <div class="photo-bar">
+            <span id="photo-index"></span>
+            <button type="button" data-close aria-label="Close photo" autofocus>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 6 18 18M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <div class="photo-stage"><img id="photo-full" alt="" /></div>
+          <div id="album-strip" role="group" aria-label="Photos in this album"></div>
+          <div class="photo-bottom">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="photo-title"></h3>
+              <p id="photo-meta"></p>
+              <p id="photo-caption"></p>
+              <div id="photo-credit"></div>
+            </div>
+            <div class="photo-controls">
+              <button type="button" data-prev aria-label="Previous photo">
+                <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                  <path d="m14 5-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" data-next aria-label="Next photo">
+                <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+                  <path d="m10 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <section class="reach" aria-label="Contact Shiva">
+        <div class="wrap">
+          <h2>Let’s talk<em>.</em></h2>
+          <a class="inline" href="mailto:aekxoul@gmail.com"
+            >aekxoul@gmail.com
+            <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <div class="mountains">
+          <img
+            src="assets/mountains.svg"
+            width="1440"
+            height="224"
+            alt="A mountain route linking Butwal and Kathmandu in Nepal"
+          />
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="identity">
+            <a href="#home" class="seal" aria-label="Shiva Raj Paudel, home"
+              ><img width="115" height="115" src="assets/seal.svg" alt=""
+            /></a>
+            <p>
+              Shiva Raj Paudel<br />Full-stack developer &amp; computer engineering student in
+              Nepal.
+            </p>
+            <div class="socials">
+              <a
+                class="gh"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/aekxoul"
+                aria-label="GitHub"
+                ><img src="assets/marks/github.svg" width="22" height="22" alt=""
+              /></a>
+              <a
+                class="in"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.linkedin.com/in/aekxoul"
+                aria-label="LinkedIn"
+                ><svg aria-hidden="true" class="ico linkedin" viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M3 9h4v12H3zM3 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 4h4v1.7c1.1-1.7 2.7-2.1 4-2.1 3.5 0 4.5 2.1 4.5 5.6V21h-4v-6.7c0-1.4-.5-2.3-2-2.3-1.7 0-2.5 1.3-2.5 3.1V21H9z"
+                  /></svg
+              ></a>
+              <a
+                class="ig"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.instagram.com/aekxoul/"
+                aria-label="Instagram"
+                ><svg aria-hidden="true" class="ico instagram" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke-width="2.1" />
+                  <circle cx="12" cy="12" r="4.2" stroke-width="2.1" />
+                  <circle cx="17.6" cy="6.6" r=".65" fill="currentColor" /></svg
+              ></a>
+              <a
+                class="yt"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.youtube.com/@aekxoul"
+                aria-label="YouTube"
+                ><svg aria-hidden="true" class="ico youtube" viewBox="0 0 24 24">
+                  <path
+                    d="M10 15.8 16.5 12 10 8.2ZM1 12c0-4 .5-6 2-6.7C5 4.4 19 4.4 21 5.3c1.5.7 2 2.7 2 6.7s-.5 6-2 6.7c-2 .9-16 .9-18 0C1.5 18 1 16 1 12Z"
+                    fill-rule="evenodd"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="sitemap">
+            <h3>Explore</h3>
+            <a href="#about">About me</a><a href="#education">Education</a
+            ><a href="#experience">Experience</a><a href="#projects">Projects</a
+            ><a href="#gallery">Gallery</a>
+          </div>
+          <div class="sitemap">
+            <h3>Projects</h3>
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/aekxoul/Kundali"
+              >Kundali
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/aekxoul/Weather_App"
+              >Weather App
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/aekxoul/Delicious_Restaurant_Management_System"
+              >Delicious
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://github.com/aekxoul?tab=repositories"
+              >All repositories
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+
+        </div>
+        <div class="contact-bar">
+          <div class="contact-item">
+            <span class="well"
+              ><svg aria-hidden="true" class="ico pin" viewBox="0 0 24 24">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.9" /></svg></span
+            ><span><small>Based in</small>Kathmandu, Nepal</span>
+          </div>
+          <div class="contact-item">
+            <span class="well"
+              ><svg aria-hidden="true" class="ico email" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" /></svg></span
+            ><span
+              ><small>Email</small><a href="mailto:aekxoul@gmail.com">aekxoul@gmail.com</a></span
+            >
+            <button
+              type="button"
+              class="copy-email"
+              aria-label="Copy email address"
+              title="Copy email address"
+            >
+              <svg aria-hidden="true" class="ico copy" viewBox="0 0 24 24">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1" /></svg
+              ><svg aria-hidden="true" class="ico check" viewBox="0 0 24 24">
+                <path d="m4 12 5.3 5.3L20 6" />
+              </svg></button
+            ><span class="sr" role="status"></span>
+          </div>
+          <div class="contact-item">
+            <span class="well"
+              ><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 6v6l4 2" /></svg></span
+            ><span><small>Local time</small><span class="nepal-time">UTC +05:45</span></span>
+          </div>
+          <a
+            class="contact-item"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.linkedin.com/in/aekxoul"
+            ><span class="well"
+              ><svg aria-hidden="true" class="ico chat" viewBox="0 0 24 24">
+                <path d="M21 11a9 9 0 0 1-9 9H4l1-4a9 9 0 1 1 16-5Z" />
+                <path d="M8 9h8m-8 4h5" /></svg></span
+            ><span
+              ><small>Connect</small>LinkedIn
+              <svg aria-hidden="true" class="ico north" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg></span
+          ></a>
+        </div>
+      </div>
+      <svg
+        class="wave"
+        viewBox="0 0 1440 24"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 13C295-11 406 32 701 11S1002 33 1210 13Q1324 2 1440 9" stroke="currentColor" />
+      </svg>
+      <div class="wrap credits">
+        <small>© 2026 Shiva Raj Paudel. All rights reserved.</small
+        ><a href="#home"
+          >Back to top
+          <svg aria-hidden="true" class="ico up" viewBox="0 0 24 24">
+            <path d="M12 21V4m-7 7 7-7 7 7" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>
